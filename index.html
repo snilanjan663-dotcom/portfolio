@@ -1,0 +1,1245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS Web Studio | By Nilanjan Saha</title>
+
+<style>
+  
+
+
+
+/* AMBIENT GLOW */
+
+.ambient-glow {
+    position: fixed;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.13;
+    pointer-events: none;
+    z-index: -1;
+    animation: glowPulse 7s ease-in-out infinite alternate;
+}
+
+.glow-one {
+    top: 10%;
+    left: -100px;
+    background: #00ff99;
+}
+
+.glow-two {
+    bottom: 5%;
+    right: -100px;
+    background: #00d9ff;
+    animation-delay: 3s;
+}
+
+@keyframes glowPulse {
+    from {
+        opacity: 0.08;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 0.25;
+        transform: scale(1.3);
+    }
+}
+
+/* NEON CARD EFFECT */
+
+.card,
+.preview {
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+}
+
+.card:hover,
+.preview:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 30px #78ffc825;
+    border-color: #78ffc8;
+}
+
+/* HERO TEXT ANIMATION */
+
+.hero h1 {
+    animation: heroReveal 1.2s ease both;
+}
+
+.hero-sub {
+    animation: heroReveal 1.5s ease both;
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* BUTTON GLOW */
+
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover {
+    box-shadow: 0 0 20px #78ffc860;
+}
+
+/* PROJECT ART ANIMATION */
+
+.project-art {
+    transition: 0.4s ease;
+}
+
+.project:hover .project-art {
+    letter-spacing: 4px;
+    text-shadow: 0 0 20px #78ffc8;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .dragon {
+        font-size: 42px;
+    }
+
+    .dragon-container {
+        top: 20%;
+    }
+}
+
+
+/* STICKY NAVIGATION BAR */
+
+header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+
+  background: rgba(7, 11, 16, 0.95);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border-bottom: 1px solid #00ff9930;
+}
+
+/* Keep navigation properly aligned */
+
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Mobile navigation */
+
+@media (max-width: 768px) {
+  header {
+    position: sticky;
+    top: 0;
+  }
+
+  #mainNav {
+    z-index: 10000;
+  }
+}
+
+
+/* DEVELOPER INTRO */
+
+.developer-intro {
+  background: #070b10;
+  padding: 90px 8%;
+  color: white;
+}
+
+.intro-terminal {
+  max-width: 100%;
+  margin: auto;
+  background: #0c141c;
+  border: 1px solid #00ff9950;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 0 35px #00ff9915;
+}
+
+.terminal-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 15px;
+  background: #121e29;
+}
+
+.terminal-top span {
+  color: #00ff99;
+  font-size: 12px monospace;
+}
+
+.terminal-top p {
+  margin-left: 15px;
+  color: #8295a5;
+  font-family: monospace;
+  font-size: 12px monospace;
+}
+
+.intro-body {
+  padding: 35px;
+}
+
+.intro-label {
+  color: #00ff99;
+  font-family: monospace;
+  letter-spacing: 3px;
+}
+
+.intro-body h1 {
+  font-size: clamp(28px, 4vw, 46px) monospace;
+  line-height: 1.35;
+  margin: 25px 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.intro-body h1 span {
+  display: block;
+  color: #00ff99;
+  margin-top: 8px;
+  line-height: 1.35;
+}
+
+.intro-description {
+  color: #aab5c2;
+  line-height: 1.8;
+}
+
+.interest-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 35px 0;
+}
+
+.interest-list div {
+  padding: 17px;
+  background: #121e29;
+  border: 1px solid #00ff9925;
+  border-radius: 7px;
+  transition: 0.3s;
+}
+
+.interest-list div:hover {
+  border-color: #00ff99;
+  transform: translateY(-5px);
+  box-shadow: 0 5px 20px #00ff9915;
+}
+
+.interest-list span {
+  color: #00ff99;
+  font-family: monospace;
+  margin-right: 12px;
+}
+
+.intro-footer {
+  color: #00d9ff;
+  font-family: monospace;
+  letter-spacing: 2px;
+  font-size: 12px monospace;
+  border-top: 1px solid #ffffff15;
+  padding-top: 22px;
+}
+
+@media (max-width: 600px) {
+  .interest-list {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-body {
+    padding: 22px;
+  }
+}
+
+
+:root {
+  --bg: #060a0d;
+  --surface: #0c1418;
+  --green: #78ffc8;
+  --cyan: #64e5ff;
+  --white: #eefaf7;
+  --muted: #91a7a7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+/* NAVIGATION */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(6,10,13,.95);
+  border-bottom: 1px solid rgba(120,255,200,.16);
+  padding: 20px 5%;
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font: bold 23px monospace;
+  letter-spacing: 3px;
+}
+
+.logo span {
+  color: var(--green);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font: 12px monospace;
+}
+
+.nav-links a:hover {
+  color: var(--green);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 80px 6%;
+}
+
+.status {
+  display: inline-block;
+  padding: 10px 15px;
+  border: 1px solid var(--green);
+  border-radius: 30px;
+  color: var(--green);
+  font: 11px monospace;
+}
+
+h1 {
+  font-size: clamp(55px, 8vw, 90px);
+  margin: 28px 0;
+  line-height: .95;
+  letter-spacing: -5px;
+}
+
+h1 span {
+  color: var(--green);
+  text-shadow: 0 0 30px rgba(120,255,200,.3);
+}
+
+.hero-sub {
+  color: var(--cyan);
+  font: 13px monospace;
+  letter-spacing: 2px;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-block;
+  margin: 25px 10px 0 0;
+  padding: 14px 18px;
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  color: var(--green);
+  text-decoration: none;
+  font: 12px monospace;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--green);
+  color: #06100c;
+  transform: translateY(-3px);
+}
+
+/* WEBSITE PREVIEW */
+
+.preview {
+  padding: 20px;
+  border: 1px solid rgba(120,255,200,.3);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 40px rgba(120,255,200,.08);
+}
+
+.preview-top {
+  color: var(--green);
+  font: 12px monospace;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(120,255,200,.2);
+}
+
+.preview-content {
+  padding: 40px 10px;
+}
+
+.preview-content h2 {
+  font-size: 36px;
+}
+
+.preview-content h2 span {
+  color: var(--green);
+}
+
+.preview-content p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.preview-cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.preview-cards div {
+  height: 65px;
+  background: rgba(120,255,200,.08);
+  border: 1px solid rgba(120,255,200,.2);
+  border-radius: 5px;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 85px 6%;
+}
+
+.eyebrow {
+  color: var(--green);
+  font: 12px monospace;
+  letter-spacing: 3px;
+}
+
+.section-title {
+  font-size: 38px;
+  margin: 15px 0 30px;
+}
+
+.accent {
+  color: var(--green);
+}
+
+.section-text {
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+/* SERVICE CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.card {
+  padding: 25px;
+  border: 1px solid rgba(120,255,200,.16);
+  border-radius: 10px;
+  background: linear-gradient(145deg,#101d22,#090f13);
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--green);
+}
+
+.card h3 {
+  margin: 15px 0;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.icon {
+  font-size: 25px;
+  color: var(--green);
+}
+
+.tag {
+  display: inline-block;
+  margin: 15px 4px 0 0;
+  padding: 5px 8px;
+  color: var(--cyan);
+  border: 1px solid rgba(100,229,255,.2);
+  font: 10px monospace;
+}
+
+/* PROJECTS */
+
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.filter {
+  padding: 9px 13px;
+  border: 1px solid rgba(120,255,200,.2);
+  border-radius: 20px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  font: 11px monospace;
+}
+
+.filter.active,
+.filter:hover {
+  color: var(--green);
+  border-color: var(--green);
+}
+
+.project {
+  overflow: hidden;
+}
+
+.project-art {
+  height: 130px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#10292a,#10151d);
+  color: var(--green);
+  font: bold 20px monospace;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.project[hidden] {
+  display: none;
+}
+
+/* PROCESS */
+
+.process {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+}
+
+.step {
+  padding: 20px;
+  border-top: 1px solid var(--green);
+  background: rgba(120,255,200,.04);
+}
+
+.step p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+
+/* ABOUT */
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.about p {
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.skill {
+  margin-bottom: 20px;
+  font: 12px monospace;
+}
+
+.track {
+  height: 5px;
+  background: #1b2b2e;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg,var(--green),var(--cyan));
+}
+
+/* CONTACT */
+
+.contact {
+  padding: 40px;
+  border: 1px solid rgba(120,255,200,.3);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.contact p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  color: var(--white);
+  background: #071014;
+  border: 1px solid rgba(120,255,200,.2);
+  border-radius: 6px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+button.submit {
+  padding: 14px;
+  border: 0;
+  background: var(--green);
+  color: #06100c;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid rgba(120,255,200,.16);
+  color: var(--muted);
+  font: 11px monospace;
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+  .hero,
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nav-links {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}
+
+@media(max-width:480px) {
+  .process {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 55px;
+  }
+
+  .section-title {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<section class="developer-intro">
+
+  <div class="intro-terminal">
+    <div class="terminal-top">
+      <span>●</span>
+      <span>●</span>
+      <span>●</span>
+      <p>nilanjan_protfile.exe</p>
+    </div>
+
+    <div class="intro-body">
+
+      <p class="intro-label">// WHO AM I?</p>
+
+      <h1>
+        Not just a user of technology.
+        <span>A future creator of it.</span>
+      </h1>
+      <div>A Student Of Don Bosco Oodlabari.<div>
+
+      <p class="intro-description">
+        
+        I explore. I experiment. I build.
+        Every line of code takes me closer
+        to something new.
+      </p>
+
+      <div class="interest-list">
+        <div><span>01</span> Web Development</div>
+        <div><span>02</span> Programming</div>
+        <div><span>03</span> Cyber World</div>
+        <div><span>04</span> New Technologies</div>
+      </div>
+
+      <div class="intro-footer">
+        THE JOURNEY IS JUST BEGINNING_
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+<div class="nav-inner">
+
+<div class="logo">
+NEXUS<span>_</span>
+</div>
+
+<div class="nav-links">
+<a href="#services">SERVICES</a>
+<a href="#work">WORK</a>
+<a href="#process">PROCESS</a>
+<a href="#about">ABOUT</a>
+<a href="#contact">CONTACT</a>
+</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div>
+
+<div class="status">
+● DIGITAL STUDIO ONLINE
+</div>
+
+<h1>
+WE BUILD<br>
+THE <span>WEB.</span>
+</h1>
+
+<div class="hero-sub">
+DESIGN. DEVELOP. LAUNCH.
+</div>
+
+<p>
+NEXUS Web Studio creates modern,
+responsive and engaging websites
+for businesses, creators and
+ambitious ideas.
+
+Your next big idea deserves
+a powerful online home.
+</p>
+
+<a href="#work" class="btn">
+EXPLORE OUR WORK ↗
+</a>
+
+<a href="#contact" class="btn">
+LET'S TALK →
+</a>
+
+</div>
+
+<!-- WEBSITE PREVIEW -->
+
+<div class="preview">
+
+<div class="preview-top">
+NEXUS WEBSITE PREVIEW
+</div>
+
+<div class="preview-content">
+
+<h2>
+MAKE YOUR<br>
+NEXT MOVE <span>MATTER.</span>
+</h2>
+
+<p>
+A modern website built for your brand.
+</p>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<div class="eyebrow">01 // OUR SERVICES</div>
+
+<h2 class="section-title">
+What We <span class="accent">Build.</span>
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">▣</div>
+<h3>Business Websites</h3>
+<p>
+Professional websites for businesses
+to introduce their services and
+connect with customers.
+</p>
+<span class="tag">BUSINESS</span>
+<span class="tag">LANDING PAGES</span>
+</div>
+
+<div class="card">
+<div class="icon">◇</div>
+<h3>Portfolio Websites</h3>
+<p>
+Personal websites to showcase
+projects, skills and achievements.
+</p>
+<span class="tag">PORTFOLIO</span>
+<span class="tag">PERSONAL BRAND</span>
+</div>
+
+<div class="card">
+<div class="icon">▤</div>
+<h3>Online Stores</h3>
+<p>
+Modern product pages and
+e-commerce website interfaces.
+</p>
+<span class="tag">PRODUCTS</span>
+<span class="tag">E-COMMERCE</span>
+</div>
+
+<div class="card">
+<div class="icon">⌂</div>
+<h3>Restaurant Websites</h3>
+<p>
+Websites with menus, contact
+information and restaurant details.
+</p>
+<span class="tag">RESTAURANT</span>
+</div>
+
+<div class="card">
+<div class="icon">✳</div>
+<h3>UI / Web Design</h3>
+<p>
+Modern layouts and user-friendly
+website interfaces.
+</p>
+<span class="tag">UI DESIGN</span>
+</div>
+
+<div class="card">
+<div class="icon">⌘</div>
+<h3>Website Redesign</h3>
+<p>
+Improve existing websites with
+better layouts and responsiveness.
+</p>
+<span class="tag">REDESIGN</span>
+</div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="work">
+
+<div class="eyebrow">02 // OUR WORK</div>
+
+<h2 class="section-title">
+Selected <span class="accent">Projects.</span>
+</h2>
+
+<p class="section-text">
+Sample website concepts created to
+demonstrate our design direction.
+</p>
+
+<div class="filters">
+<button class="filter active" data-filter="all">ALL</button>
+<button class="filter" data-filter="business">BUSINESS</button>
+<button class="filter" data-filter="portfolio">PORTFOLIO</button>
+<button class="filter" data-filter="store">STORE</button>
+</div>
+
+<div class="grid" id="projectGrid">
+
+<div class="card project" data-category="business">
+<div class="project-art">VERTEX</div>
+<h3>Vertex Creative</h3>
+<p>
+A modern creative agency website concept.
+</p>
+<span class="tag">BUSINESS</span>
+</div>
+
+<div class="card project" data-category="portfolio">
+<div class="project-art">ALEX.DEV</div>
+<h3>Alex Morgan</h3>
+<p>
+A personal developer portfolio concept.
+</p>
+<span class="tag">PORTFOLIO</span>
+</div>
+
+<div class="card project" data-category="store">
+<div class="project-art">MONO MARKET</div>
+<h3>Mono Market</h3>
+<p>
+A modern online store design concept.
+</p>
+<span class="tag">E-COMMERCE</span>
+</div>
+
+</div>
+
+</section>
+
+<!-- PROCESS -->
+
+<section id="process">
+
+<div class="eyebrow">03 // OUR PROCESS</div>
+
+<h2 class="section-title">
+From Idea to <span class="accent">Online.</span>
+</h2>
+
+<div class="process">
+
+<div class="step">
+<div class="accent">STEP 01</div>
+<h3>Discover</h3>
+<p>
+Understand your goals and
+website requirements.
+</p>
+</div>
+
+<div class="step">
+<div class="accent">STEP 02</div>
+<h3>Design</h3>
+<p>
+Plan the layout and visual
+appearance.
+</p>
+</div>
+
+<div class="step">
+<div class="accent">STEP 03</div>
+<h3>Develop</h3>
+<p>
+Build the website and add
+interactive features.
+</p>
+</div>
+
+<div class="step">
+<div class="accent">STEP 04</div>
+<h3>Launch</h3>
+<p>
+Test and prepare the website
+for publishing.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="eyebrow">04 // ABOUT THE STUDIO</div>
+
+<h2 class="section-title">
+Small Studio. <span class="accent">Big Curiosity.</span>
+</h2>
+
+<div class="about">
+
+<div>
+<p>
+NEXUS Web Studio is a growing
+web development brand focused
+on creating modern, responsive
+and engaging websites.
+
+Our goal is to turn ideas into
+digital experiences.
+</p>
+</div>
+
+<div>
+
+<div class="skill">
+HTML & STRUCTURE
+<div class="track">
+<span style="width:90%"></span>
+</div>
+</div>
+
+<div class="skill">
+CSS & RESPONSIVE DESIGN
+<div class="track">
+<span style="width:85%"></span>
+</div>
+</div>
+
+<div class="skill">
+JAVASCRIPT
+<div class="track">
+<span style="width:65%"></span>
+</div>
+</div>
+
+<div class="skill">
+UI DESIGN
+<div class="track">
+<span style="width:70%"></span>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="contact">
+
+<div class="eyebrow">05 // CONTACT</div>
+
+<h2 class="section-title">
+Let's Build Something <span class="accent">Great.</span>
+</h2>
+
+<p>
+Have a website idea?
+Tell us about your project.
+</p>
+
+<form id="contactForm">
+
+<input
+type="text"
+id="name"
+placeholder="Your name"
+required
+>
+
+<input
+type="email"
+id="email"
+placeholder="Your email"
+required
+>
+
+<select id="type" required>
+<option value="">Select website type</option>
+<option>Business website</option>
+<option>Portfolio website</option>
+<option>Online store</option>
+<option>Restaurant website</option>
+<option>Other</option>
+</select>
+
+<textarea
+id="message"
+placeholder="Describe your project..."
+required
+></textarea>
+
+<button class="submit" type="submit">
+PREPARE EMAIL ↗
+</button>
+
+</form>
+
+</div>
+</section>
+
+</body>
+
+<footer>
+© 2026 NEXUS WEB STUDIO
+<br><br>
+DESIGN · DEVELOPMENT · DIGITAL
+</footer>
+
+<script>
+
+// PROJECT FILTERS
+
+const filters = document.querySelectorAll(".filter");
+const projects = document.querySelectorAll(".project");
+
+filters.forEach(button => {
+
+button.addEventListener("click", () => {
+
+filters.forEach(btn =>
+btn.classList.remove("active")
+);
+
+button.classList.add("active");
+
+const category = button.dataset.filter;
+
+projects.forEach(project => {
+
+project.hidden =
+category !== "all" &&
+project.dataset.category !== category;
+
+});
+
+});
+
+});
+
+// CONTACT FORM
+
+const STUDIO_EMAIL = "snilanjan663@gmail.com";
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+event.preventDefault();
+
+const name =
+document.getElementById("name").value;
+
+const email =
+document.getElementById("email").value;
+
+const type =
+document.getElementById("type").value;
+
+const message =
+document.getElementById("message").value;
+
+if (STUDIO_EMAIL === "snilanjan663@gmail.com") {
+alert("Please replace the example email in the JavaScript with your real email.");
+return;
+}
+
+const subject = encodeURIComponent(
+"Website enquiry from " + name
+);
+
+const body = encodeURIComponent(
+"Name: " + name +
+"\nEmail: " + email +
+"\nWebsite type: " + type +
+"\n\nProject details:\n" + message
+);
+
+window.location.href =
+"mailto:" + STUDIO_EMAIL +
+"?subject=" + subject +
+"&body=" + body;
+
+});
+
+// FOOTER YEAR
+
+document.querySelector("footer").innerHTML =
+"© " + new Date().getFullYear() +
+" NEXUS WEB STUDIO<br><br>" +
+"DESIGN · DEVELOPMENT · DIGITAL";
+
+</script>
+
+</
