@@ -845,6 +845,7 @@ A modern website built for your brand.
 </p>
 
 </div>
+</div>
 
 </section>
 
@@ -1141,7 +1142,7 @@ Tell us about your project.
         required
     ></textarea>
 
-    <button type="submit">
+    <button type="submit" class="submit">
         Send Enquiry
     </button>
 
@@ -1150,6 +1151,55 @@ Tell us about your project.
 
 </div>
 </section>
+      <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const STUDIO_EMAIL = "snilanjan663@gmail.com";
+
+    const form = document.getElementById("contactForm");
+
+    if (!form) {
+        console.error("Contact form not found!");
+        return;
+    }
+
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const type = document.getElementById("type").value;
+        const message = document.getElementById("message").value.trim();
+
+        if (!name || !email || !type || !message) {
+            alert("Please complete all fields.");
+            return;
+        }
+
+        const subject = encodeURIComponent(
+            "New Website Enquiry - " + name
+        );
+
+        const body = encodeURIComponent(
+            "NEW PROJECT ENQUIRY\n\n" +
+            "Name: " + name + "\n" +
+            "Email: " + email + "\n" +
+            "Website Type: " + type + "\n\n" +
+            "Project Details:\n" + message
+        );
+
+        const mailto =
+            "mailto:" + STUDIO_EMAIL +
+            "?subject=" + subject +
+            "&body=" + body;
+
+        window.location.assign(mailto);
+
+    });
+
+});
+</script>
 
 </body>
 
@@ -1160,70 +1210,5 @@ DESIGN · DEVELOPMENT · DIGITAL
 </footer>
 
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
 
-    // CONTACT FORM CONFIGURATION
-    const STUDIO_EMAIL = "snilanjan663@gmail.com";
-
-    const contactForm = document.getElementById("contactForm");
-
-    // CHECK IF FORM EXISTS
-    if (!contactForm) {
-        console.error("Contact form not found!");
-        return;
-    }
-
-    // HANDLE FORM SUBMISSION
-    contactForm.addEventListener("submit", function (event) {
-
-        event.preventDefault();
-
-        // GET FORM VALUES
-        const name = document.getElementById("name").value.trim();
-        const email = document.getElementById("email").value.trim();
-        const type = document.getElementById("type").value;
-        const message = document.getElementById("message").value.trim();
-
-        // VALIDATION
-        if (!name || !email || !type || !message) {
-            alert("Please fill in all the fields.");
-            return;
-        }
-
-        // EMAIL SUBJECT
-        const subject = encodeURIComponent(
-            `New Website Enquiry from ${name}`
-        );
-
-        // EMAIL BODY
-        const body = encodeURIComponent(
-            `Hello NEXUS Web Studio,
-
-You have received a new project enquiry.
-
-CLIENT DETAILS
--------------------------
-Name: ${name}
-Email: ${email}
-Website Type: ${type}
-
-PROJECT DETAILS
--------------------------
-${message}
-
--------------------------
-Sent through NEXUS Web Studio Contact Form.`
-        );
-
-        // OPEN DEFAULT EMAIL APPLICATION
-        const mailtoLink =
-            `mailto:${STUDIO_EMAIL}?subject=${subject}&body=${body}`;
-
-        window.location.href = mailtoLink;
-
-    });
-
-});
-</script>
 </
