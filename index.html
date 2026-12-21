@@ -1152,51 +1152,14 @@ Tell us about your project.
 </div>
 </section>
       <script>
-document.addEventListener("DOMContentLoaded", function () {
+const form = document.getElementById("contactForm");
 
-    const STUDIO_EMAIL = "snilanjan663@gmail.com";
+console.log("Form found:", form);
 
-    const form = document.getElementById("contactForm");
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
 
-    if (!form) {
-        console.error("Contact form not found!");
-        return;
-    }
-
-    form.addEventListener("submit", function (event) {
-
-        event.preventDefault();
-
-        const name = document.getElementById("name").value.trim();
-        const email = document.getElementById("email").value.trim();
-        const type = document.getElementById("type").value;
-        const message = document.getElementById("message").value.trim();
-
-        if (!name || !email || !type || !message) {
-            alert("Please complete all fields.");
-            return;
-        }
-
-        const subject = encodeURIComponent(
-            "New Website Enquiry - " + name
-        );
-
-        const body = encodeURIComponent(
-            "NEW PROJECT ENQUIRY\n\n" +
-            "Name: " + name + "\n" +
-            "Email: " + email + "\n" +
-            "Website Type: " + type + "\n\n" +
-            "Project Details:\n" + message
-        );
-
-        const mailto =
-            "mailto:" + STUDIO_EMAIL +
-            "?subject=" + subject +
-            "&body=" + body;
-
-        window.location.assign(mailto);
-
-    });
+    alert("NEXUS Contact Form is working!");
 
 });
 </script>
