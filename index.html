@@ -1110,42 +1110,43 @@ Have a website idea?
 Tell us about your project.
 </p>
 
+
 <form id="contactForm">
 
-<input
-type="text"
-id="name"
-placeholder="Your name"
-required
->
+    <input
+        type="text"
+        id="name"
+        placeholder="Your Name"
+        required
+    >
 
-<input
-type="email"
-id="email"
-placeholder="Your email"
-required
->
+    <input
+        type="email"
+        id="email"
+        placeholder="Your Email"
+        required
+    >
 
-<select id="type" required>
-<option value="">Select website type</option>
-<option>Business website</option>
-<option>Portfolio website</option>
-<option>Online store</option>
-<option>Restaurant website</option>
-<option>Other</option>
-</select>
+    <select id="type" required>
+        <option value="">Select Website Type</option>
+        <option value="Business Website">Business Website</option>
+        <option value="Portfolio Website">Portfolio Website</option>
+        <option value="Educational Website">Educational Website</option>
+        <option value="Other">Other</option>
+    </select>
 
-<textarea
-id="message"
-placeholder="Describe your project..."
-required
-></textarea>
+    <textarea
+        id="message"
+        placeholder="Tell me about your project..."
+        required
+    ></textarea>
 
-<button class="submit" type="submit" onclick="window.location.href='https://www.gmail.com'">
-PREPARE EMAIL ↗
-</button>
+    <button type="submit">
+        Send Enquiry
+    </button>
 
 </form>
+
 
 </div>
 </section>
@@ -1158,39 +1159,71 @@ PREPARE EMAIL ↗
 DESIGN · DEVELOPMENT · DIGITAL
 </footer>
 
+
 <script>
+document.addEventListener("DOMContentLoaded", function () {
 
-// CONTACT FORM
+    // CONTACT FORM CONFIGURATION
+    const STUDIO_EMAIL = "snilanjan663@gmail.com";
 
-const STUDIO_EMAIL = "snilanjan663@gmail.com";
+    const contactForm = document.getElementById("contactForm");
 
-document.getElementById("contactForm")
-  .addEventListener("submit", function(event) {
+    // CHECK IF FORM EXISTS
+    if (!contactForm) {
+        console.error("Contact form not found!");
+        return;
+    }
 
-    event.preventDefault();
+    // HANDLE FORM SUBMISSION
+    contactForm.addEventListener("submit", function (event) {
 
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const type = document.getElementById("type").value;
-    const message = document.getElementById("message").value;
+        event.preventDefault();
 
-    const subject = encodeURIComponent(
-      "Website enquiry from " + name
-    );
+        // GET FORM VALUES
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const type = document.getElementById("type").value;
+        const message = document.getElementById("message").value.trim();
 
-    const body = encodeURIComponent(
-      "Name: " + name +
-      "\nEmail: " + email +
-      "\nWebsite type: " + type +
-      "\n\nProject details:\n" + message
-    );
+        // VALIDATION
+        if (!name || !email || !type || !message) {
+            alert("Please fill in all the fields.");
+            return;
+        }
 
-    window.location.href =
-      "mailto:" + STUDIO_EMAIL +
-      "?subject=" + subject +
-      "&body=" + body;
+        // EMAIL SUBJECT
+        const subject = encodeURIComponent(
+            `New Website Enquiry from ${name}`
+        );
 
-  });
+        // EMAIL BODY
+        const body = encodeURIComponent(
+            `Hello NEXUS Web Studio,
 
+You have received a new project enquiry.
+
+CLIENT DETAILS
+-------------------------
+Name: ${name}
+Email: ${email}
+Website Type: ${type}
+
+PROJECT DETAILS
+-------------------------
+${message}
+
+-------------------------
+Sent through NEXUS Web Studio Contact Form.`
+        );
+
+        // OPEN DEFAULT EMAIL APPLICATION
+        const mailtoLink =
+            `mailto:${STUDIO_EMAIL}?subject=${subject}&body=${body}`;
+
+        window.location.href = mailtoLink;
+
+    });
+
+});
 </script>
 </
