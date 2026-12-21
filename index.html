@@ -1152,6 +1152,7 @@ Tell us about your project.
 </div>
 </section>
       
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -1173,30 +1174,28 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        const subject = encodeURIComponent(
-            "New Project Enquiry from " + name
-        );
+        const subject = "New Project Enquiry from " + name;
 
-        const body = encodeURIComponent(
-            "Hello NEXUS Web Studio,\n\n" +
+        const body =
             "NEW CLIENT ENQUIRY\n\n" +
             "Name: " + name + "\n" +
             "Email: " + email + "\n" +
             "Website Type: " + type + "\n\n" +
-            "Project Details:\n" + message
-        );
+            "Project Details:\n" + message;
 
-        const mailtoLink =
-            "mailto:" + STUDIO_EMAIL +
-            "?subject=" + subject +
-            "&body=" + body;
+        const gmailURL =
+            "https://mail.google.com/mail/?view=cm&fs=1" +
+            "&to=" + encodeURIComponent(STUDIO_EMAIL) +
+            "&su=" + encodeURIComponent(subject) +
+            "&body=" + encodeURIComponent(body);
 
-        window.location.href = mailtoLink;
+        window.open(gmailURL, "_blank");
 
     });
 
 });
 </script>
+
 </body>
 </html>
 
