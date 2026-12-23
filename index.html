@@ -130,12 +130,12 @@
 
 /* STICKY NAVIGATION BAR */
 
-header {
+nav {
   position: sticky;
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 9999;
+  z-index: 99999;
 
   background: rgba(7, 11, 16, 0.95);
   backdrop-filter: blur(15px);
@@ -144,24 +144,27 @@ header {
   border-bottom: 1px solid #00ff9930;
 }
 
-/* Keep navigation properly aligned */
+/* NAVIGATION ALIGNMENT */
 
-.nav-wrap {
+.nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-/* Mobile navigation */
+/* MOBILE NAVIGATION */
 
 @media (max-width: 768px) {
-  header {
-    position: sticky;
+  nav {
+    position: fixed;
     top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10000;
   }
 
-  #mainNav {
-    z-index: 10000;
+  body {
+    padding-top: 65px;
   }
 }
 
