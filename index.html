@@ -680,7 +680,25 @@ footer {
 
 /* MOBILE */
 
+/* MOBILE RESPONSIVE NAVIGATION */
+
 @media(max-width:750px) {
+
+  nav {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 99999;
+    background: rgba(6,10,13,0.97);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+  }
+
+  body {
+    padding-top: 65px;
+  }
+
   .hero,
   .about {
     grid-template-columns: 1fr;
@@ -699,7 +717,6 @@ footer {
     flex-wrap: wrap;
   }
 }
-
 @media(max-width:480px) {
   .process {
     grid-template-columns: 1fr;
