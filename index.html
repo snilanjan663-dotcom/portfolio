@@ -958,7 +958,7 @@ demonstrate our design direction.
 <button class="filter" data-filter="store">STORE</button>
 </div>
 
-<div class="grid" id="projectGrid">
+<div class="grid" id="projectGrid" data-category="all">
 
 <div class="card project" data-category="business">
 <div class="project-art">VERTEX</div>
@@ -1203,7 +1203,39 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+<script>
+const filterButtons = document.querySelectorAll(".filter");
+const projects = document.querySelectorAll(".project");
 
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+
+        // Remove active class from all buttons
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        // Activate clicked button
+        button.classList.add("active");
+
+        // Get selected category
+        const category = button.dataset.filter;
+
+        // Filter projects
+        projects.forEach(project => {
+            if (
+                category === "all" ||
+                project.dataset.category === category
+            ) {
+                project.style.display = "block";
+            } else {
+                project.style.display = "none";
+            }
+        });
+
+    });
+});
+</script>
 </body>
 </html>
 
