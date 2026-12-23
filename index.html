@@ -128,20 +128,21 @@
 }
 
 
-/* STICKY NAVIGATION BAR */
+/* NAVIGATION BAR */
 
 nav {
-  position: sticky;
-  top: 0;
+  position: fixed !important;
+  top: 0 !important;
   left: 0;
   width: 100%;
-  z-index: 99999;
+  z-index: 999999;
 
-  background: rgba(7, 11, 16, 0.95);
+  background: rgba(7, 11, 16, 0.97);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
 
   border-bottom: 1px solid #00ff9930;
+  transform: none !important;
 }
 
 /* NAVIGATION ALIGNMENT */
@@ -152,20 +153,10 @@ nav {
   justify-content: space-between;
 }
 
-/* MOBILE NAVIGATION */
+/* PREVENT CONTENT FROM HIDING UNDER NAVBAR */
 
-@media (max-width: 768px) {
-  nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 10000;
-  }
-
-  body {
-    padding-top: 65px;
-  }
+body {
+  padding-top: 65px;
 }
 
 
